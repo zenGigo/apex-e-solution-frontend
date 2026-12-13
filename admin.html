@@ -97,8 +97,15 @@
 
     <section class="card" style="margin-bottom:24px">
       <h2>Services text</h2>
-      <p class="small muted">Edit service name and description. Changes show on the Home page Services grid.</p>
+      <p class="small muted">Edit service name and description. Delete removes a service from the site. Add a new service below — it shows on the Home page Services grid.</p>
       <div id="services-list"></div>
+      <h3 style="margin-top:16px">Add service</h3>
+      <form id="add-service-form">
+        <label for="ns-name">Name</label><input id="ns-name" required>
+        <label for="ns-desc">Description</label><input id="ns-desc">
+        <label for="ns-icon">Icon (emoji, optional — khaali chhodo to 📋 lagega)</label><input id="ns-icon" placeholder="📋">
+        <button class="btn btn-green" type="submit" style="margin-top:12px">Add Service</button>
+      </form>
     </section>
   </div>
 </main>
