@@ -43,7 +43,7 @@ window.APEX_DEFAULT_DATA = {
     {"id": "printing", "name": "कलर प्रिंट", "desc": "कलर प्रिंट, Photoshop", "icon": "🖨️"},
     {"id": "bcc-demat", "name": "BCC / Demat", "desc": "BCC Course, Demat Account", "icon": "📈"},
     {"id": "lpg", "name": "LPG बुकिंग", "desc": "LPG बुकिंग", "icon": "🔥"},
-    {"id": "mohar", "name": "मोहर बनवाना", "desc": "मोहर बनवाना — रबर / प्री-इंक मोहर", "icon": "🔏"}
+    {"id": "mohar", "name": "मोहर बनवाना", "desc": "मोहर बनवाना — रबर / प्री-इंक मोहर", "icon": "🔏"}, {"id": "birth-certificate", "name": "जन्म प्रमाण पत्र", "desc": "जन्म प्रमाण पत्र Apply और Print", "icon": "👶"}
   ],
   "products": [
     {"id": "p01", "name": "Ball Pen", "category": "Stationery", "detail": "Blue Ink • Pack of 1", "price": null, "priceNote": "Price on WhatsApp", "available": true},
@@ -69,6 +69,7 @@ window.APEX_DEFAULT_DATA = {
   "news": [
     {"id": "n01", "category": "Vacancy", "title": "BPSC Assistant Education Development Officer — 935 Posts", "date": "2026-12-13", "summary": "Bihar Public Service Commission (BPSC) ne Assistant Education Development Officer (AEDO) ke 935 posts ke liye vacancy nikali hai (Advt. No. 16/2026). Graduate candidates apply kar sakte hain. Online apply 1 December se shuru hai, aakhri tareekh 31 December 2026 hai, fee ₹100 hai.", "sourceName": "FreeJobAlert — Bihar Govt Jobs", "sourceUrl": "https://www.freejobalert.com/bihar-government-jobs/"},
     {"id": "n02", "category": "Exam", "title": "UPSC EPFO APFC Recruitment Test — 20 December 2026", "date": "2026-12-13", "summary": "UPSC ne EPFO Assistant Provident Fund Commissioner (APFC) ke 80 posts ke liye Recruitment Test ki date nikali hai — exam 20 December 2026 ko hoga. Timetable aur instructions jaari ho gaye hain. Admit card aur exam centre ki jaankari official site par dekhein.", "sourceName": "Sarkari Result", "sourceUrl": "https://www.sarkariresult.com/"},
-    {"id": "n03", "category": "Sarkari Yojana", "title": "PM-KISAN Yojana 2030-31 Tak Jaari — 24th Kist 30 October Ko Mili", "date": "2026-12-13", "summary": "PM-KISAN Yojana 2030-31 tak jaari rahegi — sarkar ne ₹3.15 lakh crore manzoor kiye hain. 24th kist (₹2,000) 30 October 2026 ko mili thi. Kisan ko saal me ₹6,000 (3 kiston me) milte hain. Paisa paane ke liye e-KYC poora hona zaroori hai — status pmkisan.gov.in par check karein.", "sourceName": "PM-KISAN Portal (pmkisan.gov.in)", "sourceUrl": "https://pmkisan.gov.in/"}
+    {"id": "n03", "category": "Sarkari Yojana", "title": "PM-KISAN Yojana 2030-31 Tak Jaari — 24th Kist 30 October Ko Mili", "date": "2026-12-13", "summary": "PM-KISAN Yojana 2030-31 tak jaari rahegi — sarkar ne ₹3.15 lakh crore manzoor kiye hain. 24th kist (₹2,000) 30 October 2026 ko mili thi. Kisan ko saal me ₹6,000 (3 kiston me) milte hain. Paisa paane ke liye e-KYC poora hona zaroori hai — status pmkisan.gov.in par check karein.", "sourceName": "PM-KISAN Portal (pmkisan.gov.in)", "sourceUrl": "https://pmkisan.gov.in/"},
+    {"id": "n04", "category": "Vacancy", "title": "BIADA Recruitment 2026 — 92 Posts, Apply by 31 December", "date": "2026-12-13", "summary": "Bihar Industrial Area Development Authority (BIADA) ne 92 contract posts ke liye online apply nikala hai — Area Officer (60), Manager aur technical posts. Apply 10 December se 31 December 2026 (shaam 5 baje tak) chalega. Eligibility aur fee ki poori jaankari official notification me dekhein.", "sourceName": "Public and Policy — BIADA Recruitment 2026", "sourceUrl": "https://publicandpolicy.com/government-jobs/biada-recruitment-2026-area-officer-manager-posts/"}
   ]
 };
