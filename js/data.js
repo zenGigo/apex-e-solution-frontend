@@ -3,7 +3,7 @@
 // Canonical data lives in data/site.json, data/products.json, data/news.json.
 // Admin edits are stored in localStorage and override both.
 window.APEX_DEFAULT_DATA = {
-  "site": {"name": "APEX - E - SOLUTION", "tagline": "Cyber Cafe & Common Service Centre", "address": "Imambada, Prasadi English, Near Masjid, Arwal, Bihar - 804401", "phone": "7016131768", "cscId": "455234340011", "trustBanner": "Contact Us From Anywhere for Premium Service • 100% Genuine Work"},
+  "site": {"name": "APEX - E - SOLUTION", "tagline": "Cyber Cafe & Common Service Centre", "address": "Imambada Chauk, Prasadi English, Near Masjid, Arwal, Bihar - 804401", "phone": "7016131768", "cscId": "455234340011", "trustBanner": "Contact Us From Anywhere for Premium Service • 100% Genuine Work"},
   "services": [
     {"id": "aadhaar-print", "name": "आधार प्रिंट", "desc": "आधार प्रिंट, Update और e-KYC", "icon": "🪪", "highlight": true},
     {"id": "e-kyc", "name": "e-KYC", "desc": "e-KYC — आधार e-KYC", "icon": "🔐"},
@@ -66,9 +66,5 @@ window.APEX_DEFAULT_DATA = {
     {"id": "p18", "name": "Topi", "category": "Clothing", "detail": "Cotton • White", "price": null, "priceNote": "Price on WhatsApp", "available": true},
     {"id": "p19", "name": "Hijab", "category": "Clothing", "detail": "Cotton • Black", "price": null, "priceNote": "Price on WhatsApp", "available": false}
   ],
-  "news": [
-    {"id": "n01", "category": "Vacancy", "title": "Vacancy Update — Demo Example", "date": "2026-12-13", "summary": "Ye ek DEMO EXAMPLE khabar hai, asli vacancy nahi hai. Real vacancy ki khabar yahan roz automatic aayegi — apne shabdon me, official source link ke saath. Admin / daily job is item ko delete karke real khabar se replace karega.", "sourceName": "Official source (demo)", "sourceUrl": "https://www.sarkariresult.com/", "isDemo": true},
-    {"id": "n02", "category": "Exam", "title": "Exam Update — Demo Example", "date": "2026-12-13", "summary": "Ye ek DEMO EXAMPLE khabar hai, asli exam update nahi hai. Real exam date, admit card aur result ki khabar yahan roz automatic aayegi — apne shabdon me, official source link ke saath.", "sourceName": "Official exam board site (demo)", "sourceUrl": "https://www.sarkariresult.com/", "isDemo": true},
-    {"id": "n03", "category": "Sarkari Yojana", "title": "Sarkari Yojana Update — Demo Example", "date": "2026-12-13", "summary": "Ye ek DEMO EXAMPLE khabar hai, asli yojana nahi hai. Real sarkari yojana ki khabar yahan roz automatic aayegi — kaun apply kar sakta hai, aur official source link ke saath.", "sourceName": "Official govt site (demo)", "sourceUrl": "https://www.india.gov.in/", "isDemo": true}
-  ]
+  "news": []
 };

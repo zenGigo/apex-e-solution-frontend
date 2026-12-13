@@ -69,7 +69,7 @@
       el.textContent = '7016131768';
     });
     document.querySelectorAll('[data-address]').forEach(function(el){
-      el.textContent = 'Imambada, Prasadi English, Near Masjid, Arwal, Bihar - 804401';
+      el.textContent = 'Imambada Chauk, Prasadi English, Near Masjid, Arwal, Bihar - 804401';
     });
   }
   window.APEX = { loadData: loadData, saveData: saveData, waLink: waLink, esc: esc, initNav: initNav, renderContact: renderContact, KEY: KEY };
