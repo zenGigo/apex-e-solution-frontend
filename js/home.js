@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', async function(){
   var sList = document.getElementById('services-list');
   if(sList){
     sList.innerHTML = data.services.map(function(s){
-      return '<article class="card service-card"><div class="service-icon" aria-hidden="true">' + esc(s.icon || '✅') + '</div><h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p></article>';
+      var hl = s.highlight ? ' service-highlight' : '';
+      var badge = s.highlight ? '<span class="highlight-badge">⭐ Popular Service</span><br>' : '';
+      return '<article class="card service-card' + hl + '"><div class="service-icon" aria-hidden="true">' + esc(s.icon || '✅') + '</div>' + badge + '<h3>' + esc(s.name) + '</h3><p>' + esc(s.desc) + '</p></article>';
     }).join('');
   }
   // News
