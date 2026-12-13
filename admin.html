@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel | APEX - E - SOLUTION</title>
+<meta name="description" content="Admin Panel for APEX - E - SOLUTION. Edit products, prices, stock, news and services.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="APEX - E - SOLUTION — Home">
+      <span class="logo-mark" aria-hidden="true">A</span>
+      <span class="logo-text"><strong>APEX - E - SOLUTION</strong><span>Admin Panel</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div id="login-view" class="admin-box card">
+    <h1>Admin Login</h1>
+    <p class="muted">Password-protected. Edits are saved in this browser (localStorage). Use Export JSON to make them permanent for the live site.</p>
+    <div class="warn"><strong>Demo password: <code>apex123</code></strong> — Change it in <code>js/admin.js</code> (ADMIN_PASSWORD) before going live, and do not share it in chat. This client-side check is for a small local shop site only, not bank-grade security.</div>
+    <form id="login-form">
+      <label for="password">Admin password</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <p class="error" id="login-error" hidden>Wrong password. Try again.</p>
+      <button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px">Login</button>
+    </form>
+    <p><a href="index.html">← Back to Home</a></p>
+  </div>
+
+  <div id="admin-view" hidden>
+    <h1 style="margin-top:20px">Admin Panel</h1>
+    <p class="muted">Changes save immediately in this browser. After finishing, use <strong>Export JSON</strong> and replace <code>data/products.json</code> / <code>data/news.json</code> / <code>data/site.json</code> so the change shows for everyone.</p>
+    <div class="notice" id="save-notice" hidden>Saved ✓</div>
+    <p>
+      <button class="btn btn-primary btn-small" type="button" id="export-btn">Export JSON files</button>
+      <button class="btn btn-outline btn-small" type="button" id="reset-btn">Reset to defaults</button>
+      <button class="btn btn-outline btn-small" type="button" id="logout-btn">Logout</button>
+    </p>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>Products — price &amp; stock</h2>
+      <p class="small muted">Price blank = “Price on WhatsApp”. Toggle Available / Out of Stock. Delete removes the product. Add a new product below the table.</p>
+      <div style="overflow-x:auto">
+      <table class="admin-table" id="products-table">
+        <thead><tr><th>Product</th><th>Category</th><th>Price (₹, blank = WhatsApp)</th><th>Stock</th><th>Delete</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <h3 style="margin-top:16px">Add product</h3>
+      <form id="add-product-form">
+        <label for="np-name">Name</label><input id="np-name" required>
+        <label for="np-cat">Category</label>
+        <select id="np-cat"><option>Stationery</option><option>Dry Fruits</option><option>Books</option><option>Ittar</option><option>Clothing</option></select>
+        <label for="np-detail">Detail</label><input id="np-detail" placeholder="e.g. 100 Pages • Ruled">
+        <label for="np-price">Price (₹, optional)</label><input id="np-price" type="number" min="0" step="1" placeholder="Leave blank for Price on WhatsApp">
+        <label for="np-stock">Stock</label>
+        <select id="np-stock"><option value="1">Available</option><option value="0">Out of Stock</option></select>
+        <button class="btn btn-green" type="submit" style="margin-top:12px">Add Product</button>
+      </form>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>News &amp; Updates</h2>
+      <p class="small muted">Add / edit / delete news. Category must be Vacancy, Exam or Sarkari Yojana. Always add a real official source link — never post a fake vacancy, and do not copy text verbatim.</p>
+      <div id="news-list"></div>
+      <h3 style="margin-top:16px">Add news item</h3>
+      <form id="add-news-form">
+        <label for="nn-cat">Category</label>
+        <select id="nn-cat"><option>Vacancy</option><option>Exam</option><option>Sarkari Yojana</option></select>
+        <label for="nn-title">Title</label><input id="nn-title" required>
+        <label for="nn-date">Date</label><input id="nn-date" type="date" required>
+        <label for="nn-summary">Summary (apne shabdon me likho)</label><textarea id="nn-summary" required></textarea>
+        <label for="nn-source">Source link (official site URL)</label><input id="nn-source" type="url" placeholder="https://…" required>
+        <label for="nn-sourcename">Source name</label><input id="nn-sourcename" placeholder="e.g. Official site">
+        <button class="btn btn-green" type="submit" style="margin-top:12px">Add News</button>
+      </form>
+    </section>
+
+    <section class="card" style="margin-bottom:24px">
+      <h2>Services text</h2>
+      <p class="small muted">Edit service name and description. Changes show on the Home page Services grid.</p>
+      <div id="services-list"></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
