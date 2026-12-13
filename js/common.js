@@ -22,6 +22,29 @@
   }
   async function loadData(){
     var base = window.APEX_DEFAULT_DATA || {site:{},services:[],products:[],news:[]};
+    // Try the live backend API first (when config.js + js/api.js are loaded).
+    // The API is the source of truth for products/news; the local
+    // data/site.json still carries the frontend-only "highlight" flags
+    // (orange border + Popular badge), which the backend does not store —
+    // so merge those flags back in by service id.
+    if(window.APEX_API && window.APEX_API.loadContent){
+      try{
+        var api = await window.APEX_API.loadContent();
+        var data = clone(base);
+        if(api.site) data.site = api.site;
+        if(Array.isArray(api.services)) data.services = api.services;
+        if(Array.isArray(api.products)) data.products = api.products;
+        if(Array.isArray(api.news)) data.news = api.news;
+        var localSite = await fetchJson('data/site.json');
+        if(localSite && Array.isArray(localSite.services)){
+          var hl = {};
+          localSite.services.forEach(function(s){ if(s.highlight) hl[s.id] = true; });
+          data.services.forEach(function(s){ if(hl[s.id]) s.highlight = true; });
+        }
+        window.APEX_DATA = data;
+        return data;
+      }catch(e){ /* fall through to local files */ }
+    }
     // Try canonical JSON files first (works over http://localhost).
     var site = await fetchJson('data/site.json');
     var products = await fetchJson('data/products.json');
