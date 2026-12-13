@@ -48,6 +48,7 @@ document.addEventListener('DOMContentLoaded', async function(){
       else if(kind === 'news') await window.APEX_API.saveNews(item);
       else if(kind === 'delNews') await window.APEX_API.deleteNews(item.id);
       else if(kind === 'service') await window.APEX_API.saveService(item);
+      else if(kind === 'delService') await window.APEX_API.deleteService(item.id);
       return true;
     }catch(err){
       showNotice('Save nahi hua — ' + (err.message || 'backend error'));
@@ -207,8 +208,8 @@ document.addEventListener('DOMContentLoaded', async function(){
   function renderServices(){
     var el = document.getElementById('services-list');
     el.innerHTML = data.services.map(function(s, i){
-      return '<div style="margin-bottom:12px"><label>Name</label><input data-i="' + i + '" data-f="name" value="' + esc(s.name) + '"><label>Description</label><input data-i="' + i + '" data-f="desc" value="' + esc(s.desc) + '"></div>';
-    }).join('');
+      return '<div style="margin-bottom:12px"><label>Name</label><input data-i="' + i + '" data-f="name" value="' + esc(s.name) + '"><label>Description</label><input data-i="' + i + '" data-f="desc" value="' + esc(s.desc) + '"><button type="button" class="btn btn-outline btn-small" data-service-del="' + i + '">Delete</button></div>';
+    }).join('') || '<p>No services.</p>';
     el.querySelectorAll('input').forEach(function(inp){
       inp.addEventListener('change', async function(){
         data.services[+inp.dataset.i][inp.dataset.f] = inp.value.trim();
@@ -220,7 +221,36 @@ document.addEventListener('DOMContentLoaded', async function(){
         } else save();
       });
     });
+    el.querySelectorAll('[data-service-del]').forEach(function(b){
+      b.addEventListener('click', async function(){
+        var i = +b.dataset.serviceDel;
+        if(!confirm('Delete ' + data.services[i].name + '?')) return;
+        if(apiMode){
+          await apiSave('delService', data.services[i]);
+          await refreshAfterApi();
+          renderServices();
+          showNotice('Deleted ✓ — live site se hata diya.');
+        } else { data.services.splice(i, 1); save(); renderServices(); }
+      });
+    });
   }
+
+  document.getElementById('add-service-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var name = document.getElementById('ns-name').value.trim();
+    var desc = document.getElementById('ns-desc').value.trim();
+    var icon = document.getElementById('ns-icon').value.trim() || '📋';
+    if(!name){ alert('Service ka naam likho.'); return; }
+    var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if(!slug || data.services.some(function(s){ return s.id === slug; })) slug = (slug || 'service') + '-' + Date.now().toString(36);
+    var ns = { id: slug, name: name, desc: desc, icon: icon };
+    if(apiMode){
+      await apiSave('service', ns);
+      await refreshAfterApi();
+      e.target.reset(); renderServices();
+      showNotice('Added ✓ — live site par aa gaya.');
+    } else { data.services.push(ns); e.target.reset(); save(); renderServices(); }
+  });
 
   // ---- Change password (backend only) ----
   var cpForm = document.getElementById('change-password-form');
