@@ -6,7 +6,7 @@ window.APEX_DEFAULT_DATA = {
   "site": {"name": "APEX - E - SOLUTION", "tagline": "Cyber Cafe & Common Service Centre", "address": "Imambada Chauk, Prasadi English, Near Masjid, Arwal, Bihar - 804401", "phone": "7016131768", "cscId": "455234340011", "trustBanner": "Contact Us From Anywhere for Premium Service • 100% Genuine Work"},
   "services": [
     {"id": "aadhaar-print", "name": "आधार प्रिंट", "desc": "आधार प्रिंट, Update और e-KYC", "icon": "🪪", "highlight": true},
-    {"id": "e-kyc", "name": "e-KYC", "desc": "e-KYC — आधार e-KYC", "icon": "🔐"},
+    {"id": "e-kyc", "name": "e-KYC", "desc": "e-KYC — आधार e-KYC", "icon": "🔐", "highlight": true},
     {"id": "voter", "name": "वोटर कार्ड", "desc": "वोटर कार्ड Apply और Print", "icon": "🗳️", "highlight": true},
     {"id": "driving-licence", "name": "ड्राइविंग लाइसेंस", "desc": "ड्राइविंग लाइसेंस Apply / Renewal", "icon": "🚗", "highlight": true},
     {"id": "passport", "name": "पासपोर्ट", "desc": "पासपोर्ट Apply और Support", "icon": "📘", "highlight": true},
@@ -66,5 +66,9 @@ window.APEX_DEFAULT_DATA = {
     {"id": "p18", "name": "Topi", "category": "Clothing", "detail": "Cotton • White", "price": null, "priceNote": "Price on WhatsApp", "available": true},
     {"id": "p19", "name": "Hijab", "category": "Clothing", "detail": "Cotton • Black", "price": null, "priceNote": "Price on WhatsApp", "available": false}
   ],
-  "news": []
+  "news": [
+    {"id": "n01", "category": "Vacancy", "title": "BPSC Assistant Education Development Officer — 935 Posts", "date": "2026-12-13", "summary": "Bihar Public Service Commission (BPSC) ne Assistant Education Development Officer (AEDO) ke 935 posts ke liye vacancy nikali hai (Advt. No. 16/2026). Graduate candidates apply kar sakte hain. Online apply 1 December se shuru hai, aakhri tareekh 31 December 2026 hai, fee ₹100 hai.", "sourceName": "FreeJobAlert — Bihar Govt Jobs", "sourceUrl": "https://www.freejobalert.com/bihar-government-jobs/"},
+    {"id": "n02", "category": "Exam", "title": "UPSC EPFO APFC Recruitment Test — 20 December 2026", "date": "2026-12-13", "summary": "UPSC ne EPFO Assistant Provident Fund Commissioner (APFC) ke 80 posts ke liye Recruitment Test ki date nikali hai — exam 20 December 2026 ko hoga. Timetable aur instructions jaari ho gaye hain. Admit card aur exam centre ki jaankari official site par dekhein.", "sourceName": "Sarkari Result", "sourceUrl": "https://www.sarkariresult.com/"},
+    {"id": "n03", "category": "Sarkari Yojana", "title": "PM-KISAN Yojana 2030-31 Tak Jaari — 24th Kist 30 October Ko Mili", "date": "2026-12-13", "summary": "PM-KISAN Yojana 2030-31 tak jaari rahegi — sarkar ne ₹3.15 lakh crore manzoor kiye hain. 24th kist (₹2,000) 30 October 2026 ko mili thi. Kisan ko saal me ₹6,000 (3 kiston me) milte hain. Paisa paane ke liye e-KYC poora hona zaroori hai — status pmkisan.gov.in par check karein.", "sourceName": "PM-KISAN Portal (pmkisan.gov.in)", "sourceUrl": "https://pmkisan.gov.in/"}
+  ]
 };
