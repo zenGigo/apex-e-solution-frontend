@@ -41,7 +41,8 @@ document.addEventListener('DOMContentLoaded', async function(){
       var btn = p.available
         ? '<a class="btn btn-green" href="' + APEX.waLink('Namaste APEX - E - SOLUTION, mujhe ye saman chahiye: ' + p.name + ' (' + p.detail + '). Price kya hai?') + '" target="_blank" rel="noopener">WhatsApp Order</a>'
         : '<button class="btn btn-green" type="button" disabled>WhatsApp Order (Out of Stock)</button>';
-      return '<article class="card product-card"><div class="product-top"><div><h3>' + esc(p.name) + '</h3><p class="muted">' + esc(p.detail) + ' • ' + esc(p.category) + '</p></div>' + badge + '</div><div class="price">' + priceText(p) + '</div>' + btn + '</article>';
+      var img = p.image ? '<img class="product-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '';
+      return '<article class="card product-card">' + img + '<div class="product-top"><div><h3>' + esc(p.name) + '</h3><p class="muted">' + esc(p.detail) + ' • ' + esc(p.category) + '</p></div>' + badge + '</div><div class="price">' + priceText(p) + '</div>' + btn + '</article>';
     }).join('');
   }
   document.getElementById('search').addEventListener('input', function(e){ query = e.target.value.trim().toLowerCase(); render(); });
