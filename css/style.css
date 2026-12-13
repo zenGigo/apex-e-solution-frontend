@@ -22,18 +22,18 @@ p{margin:0 0 10px}
 
 /* Header — logo (click = Home) + hamburger on phone */
 .site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.header-inner{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);min-width:0;flex:1}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);min-width:0;flex:1 1 0}
 .logo-mark{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff7a00,#0a7a2e,#1550c9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
 .logo-text{line-height:1.15;min-width:0}
-.logo-text strong{display:block;font-size:1.05rem;letter-spacing:.2px;white-space:nowrap}
-.logo-text span{font-size:.78rem;color:var(--teal);font-weight:600}
-.nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.4rem}
-.main-nav{display:none;width:100%;padding:6px 0 12px}
+.logo-text strong{display:block;font-size:1rem;letter-spacing:.2px;white-space:normal;overflow-wrap:anywhere}
+.logo-text span{font-size:.78rem;color:var(--teal);font-weight:600;display:block}
+.nav-toggle{flex:0 0 auto;order:2;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.4rem}
+.main-nav{display:none;flex:1 1 100%;order:3;width:100%;padding:6px 0 12px;background:#fff}
 .main-nav.open{display:block}
 .main-nav a{display:block;padding:12px 8px;text-decoration:none;color:var(--ink);font-weight:600;border-top:1px solid var(--line);min-height:48px}
 .main-nav a:hover,.main-nav a.active{color:var(--blue)}
-.header-phone{display:none}
+.header-phone{display:none !important}
 
 /* Hero */
 .hero{background:linear-gradient(120deg,#dbeafe,#dcfce7);padding:28px 0 24px}
@@ -133,9 +133,9 @@ p{margin:0 0 10px}
   h1{font-size:2.6rem}
   .header-inner{flex-wrap:nowrap}
   .nav-toggle{display:none}
-  .main-nav{display:flex !important;width:auto;padding:0;margin-left:auto}
+  .main-nav{display:flex !important;flex:0 0 auto;order:0;width:auto;padding:0;margin-left:auto}
   .main-nav a{border-top:0;padding:10px 12px}
-  .header-phone{display:inline-flex}
+  .header-phone{display:inline-flex !important}
   .hero{padding:44px 0}
   .services-grid,.news-grid{grid-template-columns:repeat(3,1fr)}
   .product-grid{grid-template-columns:repeat(3,1fr)}
