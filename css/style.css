@@ -29,12 +29,12 @@ p{margin:0 0 10px}
 .logo-text{line-height:1.15;min-width:0}
 .logo-text strong{display:block;font-size:1rem;letter-spacing:.2px;white-space:normal;overflow-wrap:anywhere}
 .logo-text span{font-size:.78rem;color:var(--teal);font-weight:600;display:block}
-.nav-toggle{flex:0 0 auto;order:2;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.4rem}
-.main-nav{display:none;flex:1 1 100%;order:3;width:100%;padding:6px 0 12px;background:#fff}
+.nav-toggle{flex:0 0 auto;order:3;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.4rem}
+.main-nav{display:none;flex:1 1 100%;order:4;width:100%;padding:6px 0 12px;background:#fff}
 .main-nav.open{display:block}
 .main-nav a{display:block;padding:12px 8px;text-decoration:none;color:var(--ink);font-weight:600;border-top:1px solid var(--line);min-height:48px}
 .main-nav a:hover,.main-nav a.active{color:var(--blue)}
-.header-phone{display:none !important}
+.header-phone{display:inline-flex !important;order:2;white-space:nowrap}
 
 /* Hero */
 .hero{background:linear-gradient(120deg,#dbeafe,#dcfce7);padding:28px 0 24px}
