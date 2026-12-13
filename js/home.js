@@ -61,10 +61,13 @@ document.addEventListener('DOMContentLoaded', async function(){
   // News
   var nList = document.getElementById('news-list');
   if(nList){
+    if(!data.news || data.news.length === 0){
+      nList.innerHTML = '<article class="card news-card"><h3>Abhi koi khabar nahi hai</h3><p>Roz subah nayi Vacancy / Exam / Sarkari Yojana ki khabar yahan aayegi — official source link ke saath.</p></article>';
+    } else {
     nList.innerHTML = data.news.map(function(n){
-      var demo = n.isDemo ? '<span class="news-demo">⚠️ DEMO EXAMPLE — asli khabar nahi hai</span>' : '';
       var src = n.sourceUrl ? '<a href="' + esc(n.sourceUrl) + '" target="_blank" rel="noopener">Source: ' + esc(n.sourceName || 'Official source') + ' ↗</a>' : '';
-      return '<article class="card news-card"><div><span class="badge-new">NEW</span><span class="news-cat">' + esc(n.category) + '</span></div><h3>' + esc(n.title) + '</h3><div class="news-date">' + esc(n.date || '') + '</div><p>' + esc(n.summary) + '</p>' + demo + '<div>' + src + '</div><a class="btn btn-outline btn-small" href="' + esc(n.sourceUrl || '#') + '" target="_blank" rel="noopener">Read More →</a></article>';
+      return '<article class="card news-card"><div><span class="badge-new">NEW</span><span class="news-cat">' + esc(n.category) + '</span></div><h3>' + esc(n.title) + '</h3><div class="news-date">' + esc(n.date || '') + '</div><p>' + esc(n.summary) + '</p><div>' + src + '</div><a class="btn btn-outline btn-small" href="' + esc(n.sourceUrl || '#') + '" target="_blank" rel="noopener">Read More →</a></article>';
     }).join('');
+    }
   }
 });
