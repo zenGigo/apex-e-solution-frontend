@@ -57,9 +57,21 @@ p{margin:0 0 10px}
 /* Grids — 1 column on phone, multi-column on laptop */
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
-.service-card{text-align:center}
+.service-card{text-align:center;cursor:pointer}
+.service-card:focus{outline:2px solid var(--blue);outline-offset:2px}
 .service-card.service-highlight{border:2px solid #ff8c00;background:#fff7e6}
 .highlight-badge{display:inline-block;background:#ff8c00;color:#fff;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+
+/* Service enquiry popup (modal) — service par click karne par khulta hai */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px;position:relative}
+.modal h3{margin:0 0 6px;padding-right:32px}
+.modal p{color:var(--muted)}
+.modal label{display:block;font-weight:700;margin:12px 0 4px}
+.modal textarea{width:100%;min-height:90px;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical;font:inherit}
+.modal .btn{width:100%;margin-top:10px}
+.modal-close{position:absolute;top:10px;right:12px;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.1rem}
 .service-icon{font-size:2rem;line-height:1}
 .service-card h3{margin:10px 0 4px}
 .service-card p{color:var(--muted);margin:0;overflow-wrap:anywhere}

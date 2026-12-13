@@ -101,6 +101,19 @@
   </div>
 </footer>
 
+<!-- Service enquiry popup: kisi bhi service par click karne par khulta hai -->
+<div class="modal-overlay" id="service-modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-service-name">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Band karo">✕</button>
+    <h3 id="modal-service-name"></h3>
+    <p>Ye service chahiye ya kuchh enquiry hai? Neeche likho ya seedha WhatsApp par bhejo.</p>
+    <label for="modal-enquiry">Apni enquiry likho (optional)</label>
+    <textarea id="modal-enquiry" placeholder="Jaise: mujhe ye service chahiye, charges kya hain?"></textarea>
+    <a class="btn btn-green" id="modal-whatsapp" href="#" target="_blank" rel="noopener">💬 WhatsApp par Bhejo →</a>
+    <button class="btn btn-outline" id="modal-cancel" type="button">Band karo</button>
+  </div>
+</div>
+
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script src="js/home.js"></script>
