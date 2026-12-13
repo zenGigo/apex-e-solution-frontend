@@ -1,0 +1,146 @@
+/* APEX - E - SOLUTION — mobile-first responsive stylesheet.
+   Phone first (360px), then tablet (>=600px), then laptop (>=900px / >=1100px).
+   No fixed widths wider than the viewport. No horizontal overflow. */
+:root{
+  --navy:#0b2a6b; --blue:#1550c9; --green:#0a7a2e; --green-dark:#065e22;
+  --teal:#0e7a7a; --bg:#f4f7fb; --card:#ffffff; --ink:#12233d; --muted:#5a6b84;
+  --line:#dbe4f0; --red:#c81e1e; --amber:#ff8c00; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 6px}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* Header — logo (click = Home) + hamburger on phone */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);min-width:0;flex:1}
+.logo-mark{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff7a00,#0a7a2e,#1550c9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.logo-text{line-height:1.15;min-width:0}
+.logo-text strong{display:block;font-size:1.05rem;letter-spacing:.2px;white-space:nowrap}
+.logo-text span{font-size:.78rem;color:var(--teal);font-weight:600}
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:1.4rem}
+.main-nav{display:none;width:100%;padding:6px 0 12px}
+.main-nav.open{display:block}
+.main-nav a{display:block;padding:12px 8px;text-decoration:none;color:var(--ink);font-weight:600;border-top:1px solid var(--line);min-height:48px}
+.main-nav a:hover,.main-nav a.active{color:var(--blue)}
+.header-phone{display:none}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,#dbeafe,#dcfce7);padding:28px 0 24px}
+.hero h1 span{color:var(--green)}
+.hero-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:1rem;text-decoration:none;text-align:center}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:#fff;border-color:var(--blue);color:var(--blue)}
+.btn-small{min-height:44px;padding:8px 14px;font-size:.95rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.hero-meta{margin-top:14px;font-size:.95rem;color:var(--muted)}
+.hero-meta strong{color:var(--ink)}
+
+/* Sections */
+.section{padding:28px 0}
+.section-head{text-align:center;margin-bottom:18px}
+.section-head p{color:var(--muted);max-width:640px;margin:0 auto}
+.badge-new{display:inline-block;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-right:6px}
+
+/* Grids — 1 column on phone, multi-column on laptop */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.service-card{text-align:center}
+.service-icon{font-size:2rem;line-height:1}
+.service-card h3{margin:10px 0 4px}
+.service-card p{color:var(--muted);margin:0;overflow-wrap:anywhere}
+
+/* News */
+.news-card{display:flex;flex-direction:column;gap:8px}
+.news-cat{font-size:.8rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue)}
+.news-date{font-size:.85rem;color:var(--muted)}
+.news-demo{font-size:.8rem;font-weight:700;color:#8a5a00;background:#fff3cd;border:1px solid #ffe08a;border-radius:8px;padding:6px 8px}
+.news-card .btn{margin-top:auto;align-self:flex-start}
+
+/* Trust banner */
+.trust{background:var(--teal);color:#fff;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.trust h2{color:#fff}
+.trust .btn{width:100%}
+
+/* Store — SMALL compact card, below Services, near bottom. Never a big banner. */
+.store-card{background:#e8f7ee;border:2px solid #bfe6c8;border-radius:var(--radius);max-width:760px;margin:0 auto;padding:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.store-arrow{flex:0 0 auto;font-size:1.9rem;line-height:1;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.store-arrow{animation:none}}
+.store-text{flex:1 1 220px;min-width:0}
+.store-text h3{font-size:1.05rem}
+.store-text p{margin:2px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.store-card .btn{flex:0 0 auto}
+
+/* Store page */
+.toolbar{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.toolbar input,.toolbar select{min-height:52px;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:12px;width:100%;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.product-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.product-card{display:flex;flex-direction:column;gap:8px}
+.product-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stock{flex:0 0 auto;font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.stock.ok{background:#dcfce7;color:var(--green-dark)}
+.stock.out{background:#fee2e2;color:var(--red)}
+.price{font-weight:800;font-size:1.05rem}
+.price-note{color:var(--muted);font-size:.92rem}
+.product-card .btn{margin-top:auto}
+
+/* Footer */
+.site-footer{background:var(--navy);color:#dbeafe;padding:24px 0;margin-top:8px}
+.site-footer a{color:#fff}
+.site-footer p{margin:0 0 6px}
+
+/* Admin */
+.admin-box{max-width:560px;margin:28px auto}
+.admin-box label{display:block;font-weight:700;margin:12px 0 4px}
+.admin-box input,.admin-box select,.admin-box textarea{width:100%;min-height:52px;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+.admin-box textarea{min-height:110px;resize:vertical}
+.admin-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.admin-table th,.admin-table td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.admin-table input,.admin-table select{min-height:44px;padding:8px 10px;width:100%}
+.error{color:var(--red);font-weight:700}
+.notice{background:#dcfce7;border:1px solid #bfe6c8;border-radius:10px;padding:12px;margin:12px 0}
+.warn{background:#fff3cd;border:1px solid #ffe08a;border-radius:10px;padding:12px;margin:12px 0}
+
+/* Tablet >=600px */
+@media (min-width:600px){
+  .hero-actions{flex-direction:row;flex-wrap:wrap}
+  .hero-actions .btn{width:auto}
+  .grid.cols-2,.services-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .toolbar{flex-direction:row}
+  .toolbar input{flex:1}
+  .trust{flex-direction:row;align-items:center;text-align:left}
+  .trust .btn{width:auto;white-space:nowrap}
+}
+/* Laptop >=900px */
+@media (min-width:900px){
+  h1{font-size:2.6rem}
+  .header-inner{flex-wrap:nowrap}
+  .nav-toggle{display:none}
+  .main-nav{display:flex !important;width:auto;padding:0;margin-left:auto}
+  .main-nav a{border-top:0;padding:10px 12px}
+  .header-phone{display:inline-flex}
+  .hero{padding:44px 0}
+  .services-grid,.news-grid{grid-template-columns:repeat(3,1fr)}
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+}
+/* Wide laptop >=1100px */
+@media (min-width:1100px){
+  .product-grid{grid-template-columns:repeat(4,1fr)}
+}
