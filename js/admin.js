@@ -28,12 +28,79 @@ document.addEventListener('DOMContentLoaded', async function(){
     showNotice('Saved ✓ — Export JSON to make it permanent for everyone.');
   }
   function showAdmin(){
+    idleStart();
     loginView.hidden = true; adminView.hidden = false;
     renderProducts(); renderNews(); renderServices();
   }
   function showLogin(){
+    idleStop();
     loginView.hidden = false; adminView.hidden = true;
   }
+  function doLogout(){
+    loggedIn = false;
+    try{ sessionStorage.removeItem(LOGGED_IN_KEY); }catch(e){}
+    if(window.APEX_API) window.APEX_API.logout();
+    apiMode = false;
+    showLogin();
+  }
+  // ---- Auto-logout: 2 minute inactivity / away = logout (suraksha) ----
+  var IDLE_LIMIT = 120000;
+  var LAST_ACTIVE_KEY = 'apex_admin_last_active';
+  var idleTimer = null, idleActive = false, lastActivityAt = 0, lastWriteAt = 0;
+  function idlePersist() {
+    lastWriteAt = Date.now();
+    try { localStorage.setItem(LAST_ACTIVE_KEY, String(lastActivityAt)); } catch (e) {}
+  }
+  function idleStoredAt() {
+    try { return parseInt(localStorage.getItem(LAST_ACTIVE_KEY), 10) || 0; } catch (e) { return 0; }
+  }
+  function idleIsStale() { var t = idleStoredAt(); return !t || (Date.now() - t > IDLE_LIMIT); }
+  function idleSchedule(ms) { clearTimeout(idleTimer); idleTimer = setTimeout(idleExpire, ms); }
+  function idleExpire() {
+    if (!idleActive) return;
+    var left = IDLE_LIMIT - (Date.now() - lastActivityAt);
+    if (left > 0) { idleSchedule(left); return; }
+    idleLogout();
+  }
+  function idleStart() { idleActive = true; lastActivityAt = Date.now(); idlePersist(); idleSchedule(IDLE_LIMIT); }
+  function idleStop() {
+    idleActive = false; clearTimeout(idleTimer);
+    try { localStorage.removeItem(LAST_ACTIVE_KEY); } catch (e) {}
+  }
+  function idleLogout() {
+    idleStop();
+    doLogout();
+    var errEl = document.getElementById('login-error');
+    errEl.textContent = '2 minute kuch nahi kiya — suraksha ke liye logout ho gaya. Dobara login karo.';
+    errEl.hidden = false;
+  }
+  function idleCheckReturn() {
+    if (!idleActive) return;
+    var base = Math.max(lastActivityAt, idleStoredAt());
+    var left = IDLE_LIMIT - (Date.now() - base);
+    if (left <= 0) idleLogout();
+    else { lastActivityAt = base; idleSchedule(left); }
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'input', 'click'].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if (!idleActive) return;
+      lastActivityAt = Date.now();
+      idleSchedule(IDLE_LIMIT);
+      if (Date.now() - lastWriteAt >= 5000) idlePersist();
+    }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!idleActive) return;
+    if (document.visibilityState === 'hidden') idlePersist();
+    else idleCheckReturn();
+  });
+  window.addEventListener('pagehide', function () { if (idleActive) idlePersist(); });
+  window.addEventListener('pageshow', function () {
+    if (idleActive) idleCheckReturn();
+    else if ((loggedIn || (window.APEX_API && window.APEX_API.isLoggedIn())) && idleIsStale()) idleLogout();
+  });
+
+  if(loggedIn && idleIsStale()) idleLogout();
   if(loggedIn && window.APEX_API && window.APEX_API.isLoggedIn()) apiMode = true;
   if(loggedIn) showAdmin(); else showLogin();
 
@@ -71,6 +138,7 @@ document.addEventListener('DOMContentLoaded', async function(){
     try{
       await window.APEX_API.login(pw);
       apiMode = true;
+      loggedIn = true;
       try{ sessionStorage.setItem(LOGGED_IN_KEY, '1'); }catch(err){}
       errEl.hidden = true;
       data = await APEX.loadData();
@@ -80,12 +148,7 @@ document.addEventListener('DOMContentLoaded', async function(){
       errEl.hidden = false;
     }
   });
-  document.getElementById('logout-btn').addEventListener('click', function(){
-    try{ sessionStorage.removeItem(LOGGED_IN_KEY); }catch(e){}
-    if(window.APEX_API) window.APEX_API.logout();
-    apiMode = false;
-    showLogin();
-  });
+  document.getElementById('logout-btn').addEventListener('click', doLogout);
   document.getElementById('reset-btn').addEventListener('click', async function(){
     if(!confirm('Reset all Admin edits and go back to the default data?')) return;
     try{ localStorage.removeItem(APEX.KEY); }catch(e){}
